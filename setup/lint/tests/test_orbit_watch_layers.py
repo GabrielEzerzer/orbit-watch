@@ -1,7 +1,7 @@
 # Tests for the orbit-watch import-layer and fixture rules: each rule fires on a bad sample and not on a good one.
 import unittest
 
-from test_rules import scan_matches
+from test_rules import scan_matches, setUpModule
 
 
 def hits(files):
