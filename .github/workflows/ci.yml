@@ -30,6 +30,8 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/lint"
           "$RUNNER_TEMP/lint/bin/pip" install --quiet ast-grep-cli==0.51.1
           PATH="$RUNNER_TEMP/lint/bin:$PATH" python3 setup/lint/ratchet --base "origin/$BASE"
+      - name: Layer rule tests
+        run: PATH="$RUNNER_TEMP/lint/bin:$PATH" python3 -m unittest discover -s setup/lint/tests -p test_orbit_watch_layers.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
