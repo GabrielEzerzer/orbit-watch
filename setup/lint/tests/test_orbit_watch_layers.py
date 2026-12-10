@@ -1,22 +1,31 @@
 # Tests for the orbit-watch import-layer and fixture rules: each rule fires on a bad sample and not on a good one.
+import importlib.util
+import shutil
 import unittest
+from importlib.machinery import SourceFileLoader
+from pathlib import Path
 
-from test_rules import scan_matches, setUpModule
+RATCHET = Path(__file__).resolve().parent.parent / "ratchet"
+loader = SourceFileLoader("ratchet", str(RATCHET))
+ratchet = importlib.util.module_from_spec(importlib.util.spec_from_loader("ratchet", loader))
+loader.exec_module(ratchet)
+AST_GREP = shutil.which("ast-grep")
 
 
-def hits(files):
-    return {(m["file"].replace("\\", "/").removeprefix("./"), m["range"]["start"]["line"] + 1, m["ruleId"])
-            for m in scan_matches(files)}
+def rules_hit(name, text):
+    added = set(range(1, text.count("\n") + 2))
+    return {reason.split(":")[0] for _, _, reason in ratchet.rule_findings(AST_GREP, {name: (text, added)})}
 
 
+@unittest.skipUnless(AST_GREP, "ast-grep is not on PATH; install it with `pip install ast-grep-cli==0.51.1`")
 class Layers(unittest.TestCase):
     def check(self, rule, bad, good):
         for name, text in bad.items():
             with self.subTest(bad=name):
-                self.assertIn(rule, {r for _, _, r in hits({name: text})})
+                self.assertIn(rule, rules_hit(name, text))
         for name, text in good.items():
             with self.subTest(good=name):
-                self.assertNotIn(rule, {r for _, _, r in hits({name: text})})
+                self.assertNotIn(rule, rules_hit(name, text))
 
     def test_package_never_imports_tests_harness_or_tools(self):
         self.check(
