@@ -6,7 +6,7 @@ It reads every published two-line element set (TLE) from 2021 to 2025 for the 1,
 GEO region and writes one row for each change. The five objects held out for scoring are left out,
 so the list covers 1,799 objects.
 
-A `keeping_stop` row is only the end of station keeping; a later move or climb is its own row.
+`keeping_stop`: stopped east-west station keeping; a later move or climb is its own row.
 
 ## Steps
 

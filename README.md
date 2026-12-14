@@ -43,13 +43,14 @@ python -m venv .venv
 .venv/Scripts/python -m pytest -q
 ```
 
-The tests need no data or network. The jobs read and write the folder named by `ORBIT_WATCH_DATA`; [docs/features.md](docs/features.md) lists every command.
+The tests need no data or network. The jobs read and write the folder named by `ORBIT_WATCH_DATA`; [docs/features.md](docs/features.md) lists every command, and [orbit_watch/README.md](orbit_watch/README.md#data-and-downloads) covers downloads and data layout.
 
 ## Limits
 
 - Very slow moves (0.02-0.05°/day) are missed more often and dated later.
 - A move of about half a degree between two nearby positions can be read as one stay.
-- A keeping stop on a slow burn cycle can be dated weeks late, and near the stable longitudes at 75° E and 105° W a stop is dated late or missed.
+- A keeping stop on a slow burn cycle can be dated weeks late.
+- Near the stable longitudes at 75° E and 105° W a free object barely drifts, so a stop there is dated late or missed.
 - A change inside a long gap in the element sets is dated at the edge of the gap.
 - A second goal, ranking objects by how far their moves break their own routine, did not work: five years hold too little history per object. See [docs/routine-score.md](docs/routine-score.md).
 
